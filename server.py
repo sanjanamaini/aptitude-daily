@@ -33,7 +33,7 @@ MAX_BODY = 64 * 1024
 WEB = os.path.join(HERE, "web")
 STATIC = {"index.html": "text/html; charset=utf-8", "app.js": "text/javascript; charset=utf-8",
           "app.css": "text/css; charset=utf-8", "favicon.svg": "image/svg+xml"}
-RETRY_TIMES = []  # same as apt.py: morning slot and login only
+RETRY_TIMES = ["07:00"]  # same as apt.py: 04:00, 07:00, then login
 
 
 def next_build(cfg, now=None):

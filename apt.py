@@ -13,7 +13,7 @@ unlocks only once the set is submitted (on the page, or with `submit` / `unlock`
   python3 apt.py fix --q 12 --answer C --why "..."   # a key proved wrong: correct on the record, re-score
   python3 apt.py rebalance [--day D]     # spread an unstarted set's answers evenly over A to E
   python3 apt.py brief                   # one line for a Claude Code SessionStart hook
-  python3 apt.py deploy [--time 06:30]   # copy to <home>/app and install the two launchd agents (macOS)
+  python3 apt.py deploy [--time 04:00]   # copy to <home>/app and install the two launchd agents (macOS)
   python3 apt.py sync [--to DIR]         # copy sets, unlocked keys and scores into a folder you keep
 
 macOS blocks scheduled jobs from ~/Documents, so the scheduled copy runs from <home>/app and
@@ -38,7 +38,7 @@ import score  # noqa: E402
 APP_FILES = ["apt.py", "build.py", "config.json", "llm.py", "plan.py", "prompts.py", "sandbox_runner.py",
              "score.py", "server.py", "store.py", "verify.py"]
 PY312 = "/opt/homebrew/bin/python3.12"
-RETRY_TIMES = []  # her call 2026-12-02: the daily build runs only at the morning slot and at login (no 09:30, 13:00, 18:00 retries)
+RETRY_TIMES = ["07:00"]  # her call 2026-12-02: first try at the schedule time (04:00), one retry at 07:00 if the set is still missing, then login only
 
 
 def labels(cfg=None):
@@ -449,7 +449,7 @@ def cmd_deploy(a):
     else:
         r = _load(plist, LABEL)
         print("daily build at %s%s, and at login: %s" % (
-            t, (" (retries " + ", ".join(times[1:]) + " if the set is missing)") if times[1:] else " only, no retries",
+            t, (", then " + ", ".join(times[1:]) + " if the set is missing") if times[1:] else " only, no retries",
             "ok" if r.returncode == 0 else r.stderr.strip()))
     wplist = os.path.expanduser("~/Library/LaunchAgents/%s.plist" % WEB_LABEL)
     with open(wplist, "w") as f:

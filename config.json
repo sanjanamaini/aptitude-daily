@@ -8,7 +8,7 @@
     "label": "local.aptitude-daily",
     "web_label": "local.aptitude-daily.web"
   },
-  "schedule": "06:30",
+  "schedule": "04:00",
   "web_port": 8643,
   "questions_per_day": 50,
   "models": {

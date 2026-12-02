@@ -3,6 +3,6 @@
   "paths": {"home": "~/.aptitude-daily"},
   "sync_dir": "~/Documents/aptitude-progress",
   "launchd": {"label": "local.aptitude-daily", "web_label": "local.aptitude-daily.web"},
-  "schedule": "06:30",
+  "schedule": "04:00",
   "ramp": {"start": "2026-11-22"}
 }
