@@ -162,7 +162,7 @@
           h("div", { class: "muted", text: "Claude writes them, then code and a second blind solve check every answer. This takes 10 to 20 minutes; the page updates by itself." }), steps)));
       } else if (r.ok === false && r.day === target) {
         add(banner, h("div", { class: "banner bad" }, h("div", null, h("b", { text: "This morning's build failed." }),
-          h("div", { text: r.summary || "" }), h("div", { class: "muted", text: "It retries automatically at the next slot, or build it now." })),
+          h("div", { text: r.summary || "" }), h("div", { class: "muted", text: "It runs again at the next morning slot or login, or build it now." })),
           h("button", { class: "btn primary", text: "Build it now", onclick: buildNow })));
       } else if (!day) {
         add(banner, h("div", { class: "banner" }, h("div", null, h("b", { text: "Today's set is not built yet." }),

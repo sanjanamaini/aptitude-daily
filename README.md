@@ -83,7 +83,7 @@ open http://127.0.0.1:8643
 
 - **With Claude Code:** add `python3 /path/to/aptitude-daily/apt.py brief` as a `SessionStart` hook and Claude knows each session whether today's set is waiting, solved or failed. Tell it you have solved the set, with your answers, and it can run `submit` and talk you through your mistakes.
 
-The build runs at 06:30 local time, again at 09:30, 13:00 and 18:00 if the day's set is still missing (a failed build or a Mac that was off), and at login.
+The build runs at 06:30 local time and at login, nothing else (retry slots were removed 2026-12-02 to stop background builds using up a Claude usage window). If a build fails, build it from the website, run `apt.py generate`, or wait for the next morning slot or login.
 
 ## Files
 

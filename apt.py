@@ -38,7 +38,7 @@ import score  # noqa: E402
 APP_FILES = ["apt.py", "build.py", "config.json", "llm.py", "plan.py", "prompts.py", "sandbox_runner.py",
              "score.py", "server.py", "store.py", "verify.py"]
 PY312 = "/opt/homebrew/bin/python3.12"
-RETRY_TIMES = ["09:30", "13:00", "18:00"]  # if the morning build failed or the Mac was off, these catch it
+RETRY_TIMES = []  # her call 2026-12-02: the daily build runs only at the morning slot and at login (no 09:30, 13:00, 18:00 retries)
 
 
 def labels(cfg=None):
@@ -139,7 +139,7 @@ def cmd_generate(a):
         rs.update({"running": False, "pid": None, "finished": store.now(), "ok": False, "summary": "build failed: " + msg})
         store.save(store.state("run.json"), rs)
         if a.scheduled or a.notify or a.web:
-            mac_notify("Aptitude", "Today's set could not be built (%s). It retries later; Health on %s has details." % (type(e).__name__, url(cfg)))
+            mac_notify("Aptitude", "Today's set could not be built (%s). It runs again at the next morning slot or login; Health on %s has details." % (type(e).__name__, url(cfg)))
         if isinstance(e, KeyboardInterrupt):
             raise
         return 1
@@ -448,8 +448,9 @@ def cmd_deploy(a):
         print("daily build: a build is running now, so the schedule was left as it is (run deploy again after it ends)")
     else:
         r = _load(plist, LABEL)
-        print("daily build at %s (retries %s if the set is missing; also at login): %s" % (
-            t, ", ".join(times[1:]) or "none", "ok" if r.returncode == 0 else r.stderr.strip()))
+        print("daily build at %s%s, and at login: %s" % (
+            t, (" (retries " + ", ".join(times[1:]) + " if the set is missing)") if times[1:] else " only, no retries",
+            "ok" if r.returncode == 0 else r.stderr.strip()))
     wplist = os.path.expanduser("~/Library/LaunchAgents/%s.plist" % WEB_LABEL)
     with open(wplist, "w") as f:
         f.write(_plist(WEB_LABEL, [py, app + "/server.py", "--port", str(cfg["web_port"])], home, path_env,
